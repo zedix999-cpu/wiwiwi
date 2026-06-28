@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اعرف بنفسي</title>
+  <style>
+    :root {
+      --bg: #f5f7ff;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --secondary: #7c3aed;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #eef2ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #eef2ff);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 12px 35px rgba(79, 70, 229, 0.25);
+    }
+
+    .hero h1 { font-size: 2rem; margin: 0 0 10px; }
+    .hero p { font-size: 1.05rem; line-height: 1.8; margin: 0; opacity: 0.95; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h2 { margin-top: 0; font-size: 1.2rem; }
+    .card p { color: var(--muted); line-height: 1.8; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      background: var(--primary);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    button:hover { background: #4338ca; }
+
+    .result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--text);
+      line-height: 1.8;
+      border: 1px solid #dbe4ff;
+      min-height: 120px;
+    }
+
+    .tips {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tip {
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>اعرف بنفسي</h1>
+      <p>موقع بسيط يساعدك على كتابة وصفك الشخصي بطريقة واضحة ومقنعة، سواء كنت تريد ملفًا شخصيًا أو وصفًا لنفسك في سيرة ذاتية أو صفحة تعريفية.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h2>اكتب عن نفسك بسهولة</h2>
+        <p>أدخل بعض المعلومات الأساسية ثمّ أنشئ وصفًا جاهزًا بصياغة جميلة ومناسبة.</p>
+
+        <label>اسمك</label>
+        <input id="name" value="أحمد" />
+
+        <label>قوتك أو نقاط قوتك</label>
+        <input id="strengths" value="مبدع، منظم، وملتزم" />
+
+        <label>ما الذي تحبه أو ما الذي يهمك</label>
+        <input id="interests" value="التعلم، التصميم، والابتكار" />
+
+        <label>قيمك</label>
+        <input id="values" value="الاحترام، العمل الجاد، والنمو المستمر" />
+
+        <label>هدفك</label>
+        <textarea id="goal" rows="3">أريد أن أحقق نجاحًا في مجال عملي وأن أكون سببًا في تحسين ما حولي.</textarea>
+
+        <button onclick="generateBio()">إنشاء النص</button>
+
+        <div id="result" class="result">
+          سيظهر هنا وصفك الشخصي بعد ملء الحقول.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>أمثلة لكلمات جيدة</h2>
+        <div class="tips">
+          <div class="tip">اكتب كلمات بسيطة ومباشرة بدل الكلمات المعقدة.</div>
+          <div class="tip">اذكر شيئًا يميزك عن غيرك.</div>
+          <div class="tip">اجعل الوصف يعبّر عن شخصيتك وقيمك.</div>
+          <div class="tip">استخدم جملة واحدة عن هدفك أو طموحك.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateBio() {
+      const name = document.getElementById('name').value.trim() || '/سايمون';
+      const strengths = document.getElementById('strengths').value.trim() || 'مبدع ومنظم';
+      const interests = document.getElementById('interests').value.trim() || 'التعلم والتحسين';
+      const values = document.getElementById('values').value.trim() || 'العمل الجاد والاحترام';
+      const goal = document.getElementById('goal').value.trim() || 'أحلم بالنجاح والتقدم المستمر';
+
+      const bio = `${name} شخص يملك ${strengths}، ويهتم بـ ${interests}. يعتقد أن ${values} من أهم ما يُبني به الإنسان شخصيته ومساره. كما يسعى دائمًا إلى ${goal}.`;
+
+      document.getElementById('result').textContent = bio;
+    }
+  </script>
+</body>
+</html>
